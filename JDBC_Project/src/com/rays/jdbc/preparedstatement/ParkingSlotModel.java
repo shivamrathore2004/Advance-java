@@ -3,6 +3,7 @@ package com.rays.jdbc.preparedstatement;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class ParkingSlotModel {
@@ -85,6 +86,39 @@ public class ParkingSlotModel {
 		} finally {
 			con.close();
 		}
+
+	}
+
+	public ParkingSlotBean findByPk(int id) throws Exception {
+
+		Connection con = null;
+		ParkingSlotBean bean = null;
+
+		try {
+			Class.forName("com.mysql.cj.jdbc.Driver");
+			con = DriverManager.getConnection("jdbc:mysql://localhost:3306/rays", "root", "root");
+
+			PreparedStatement pstmt = con.prepareStatement("select * from parkingslot where id = ?");
+			pstmt.setInt(1, id);
+
+			ResultSet rs = pstmt.executeQuery();
+
+			while (rs.next()) {
+				bean = new ParkingSlotBean();
+				bean.setId(rs.getInt("id"));
+				bean.setSlotNumber(rs.getString("slotNumber"));
+				bean.setVehicleType(rs.getString("vehicleType"));
+				bean.setParkingFloor(rs.getInt("parkingFloor"));
+				bean.setHourlyRate(rs.getDouble("hourlyRate"));
+				bean.setAvailabilityStatus(rs.getString("availabilityStatus"));
+			}
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			con.close();
+		}
+		return bean;
 
 	}
 

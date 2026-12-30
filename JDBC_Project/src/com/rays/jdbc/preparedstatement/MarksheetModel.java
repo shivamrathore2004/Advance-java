@@ -120,7 +120,7 @@ public class MarksheetModel {
 			conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/rays", "root", "root");
 
 			PreparedStatement pstmt = conn.prepareStatement("select * from marksheet where id = ?");
-			
+
 			pstmt.setInt(1, id);
 
 			ResultSet rs = pstmt.executeQuery();
@@ -141,6 +141,42 @@ public class MarksheetModel {
 			conn.close();
 		}
 		return bean;
+	}
+
+	public MarksheetBean Rollno(int rollNo) throws SQLException {
+
+		Connection con = null;
+		MarksheetBean bean = null;
+
+		try {
+			Class.forName("com.mysql.cj.jdbc.Driver");
+			con = DriverManager.getConnection("jdbc:mysql://localhost:3306/rays", "root", "root");
+
+			PreparedStatement pstmt = con.prepareStatement("select * from marksheet where rollNo = ?");
+			pstmt.setInt(1, rollNo);
+
+			ResultSet rs = pstmt.executeQuery();
+
+			while (rs.next()) {
+
+				bean = new MarksheetBean();
+				bean.setId(rs.getInt("id"));
+				bean.setRollNo(rs.getInt("rollNo"));
+				bean.setName(rs.getString("name"));
+				bean.setPhy(rs.getInt("phy"));
+				bean.setChm(rs.getInt("chm"));
+				bean.setMaths(rs.getInt("maths"));
+
+			}
+
+		} catch (Exception e) {
+			e.printStackTrace();
+
+		} finally {
+			con.close();
+		}
+		return bean;
+
 	}
 
 }

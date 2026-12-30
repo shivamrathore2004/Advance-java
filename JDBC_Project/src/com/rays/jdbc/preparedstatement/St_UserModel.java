@@ -13,6 +13,12 @@ public class St_UserModel {
 
 		Connection con = null;
 
+		St_UserBean existBean = findbylogin(bean.getLogin());
+
+		if (existBean != null) {
+			throw new RuntimeException("log in already exist");
+		}
+
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
 			con = DriverManager.getConnection("jdbc:mysql://localhost:3306/rays", "root", "root");
@@ -136,6 +142,17 @@ public class St_UserModel {
 
 	public St_UserBean authenticate(String login, String password) throws SQLException {
 
+		St_UserBean bean = null;
+		bean = findbylogin(login);
+
+		if (bean != null && bean.getPassword().equals(password)) {
+			return bean;
+		}
+
+		return null;
+	}
+
+	public St_UserBean findbylogin(String login) throws SQLException {
 		Connection con = null;
 		St_UserBean bean = null;
 
@@ -143,14 +160,12 @@ public class St_UserModel {
 			Class.forName("com.mysql.cj.jdbc.Driver");
 			con = DriverManager.getConnection("jdbc:mysql://localhost:3306/rays", "root", "root");
 
-			PreparedStatement pstmt = con.prepareStatement("select * from st_user where login=? and password = ?");
+			PreparedStatement pstmt = con.prepareStatement("select * from st_user where login = ?");
 			pstmt.setString(1, login);
-			pstmt.setString(2, password);
 
 			ResultSet rs = pstmt.executeQuery();
 
 			while (rs.next()) {
-
 				bean = new St_UserBean();
 				bean.setId(rs.getInt("id"));
 				bean.setFirst_name(rs.getString("first_name"));
@@ -158,15 +173,16 @@ public class St_UserModel {
 				bean.setLogin(rs.getString("login"));
 				bean.setPassword(rs.getString("password"));
 				bean.setDob(rs.getDate("dob"));
-
 			}
 
 		} catch (Exception e) {
 			e.printStackTrace();
+
 		} finally {
 			con.close();
 		}
 		return bean;
+
 	}
 
 }

@@ -9,17 +9,37 @@ public class TestSt_User {
 	public static void main(String[] args) throws ParseException, SQLException {
 
 		// testadd();
-		// testupdate();
+		 testupdate();
 		// testdelete();
 		// testfindByPk();
-		testauthenticate();
+//		 testauthenticate();
+//		testlogin();
+
+	}
+
+	private static void testlogin() throws SQLException {
+
+		St_UserModel model = new St_UserModel();
+		St_UserBean bean = new St_UserBean();
+		bean = model.findbylogin("rahul@gmail.com");
+
+		if (bean != null) {
+			System.out.println("login id found");
+
+			System.out.println("Id = " + bean.getId());
+			System.out.println("First Name =" + bean.getFirst_name());
+			System.out.println("last name=" + bean.getLast_name());
+			System.out.println("Dob = " + bean.getDob());
+		} else {
+			System.out.println("invalid log in id");
+		}
 
 	}
 
 	private static void testauthenticate() throws SQLException {
 
 		St_UserModel model = new St_UserModel();
-		St_UserBean bean = model.authenticate("vikas@gmai.com", "vikas23");
+		St_UserBean bean = model.authenticate("vikas@gmail.com", "vikas123");
 
 		if (bean != null) {
 
@@ -69,14 +89,12 @@ public class TestSt_User {
 		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 
 		St_UserBean bean = new St_UserBean();
-		bean.setId(11);
-		bean.setFirst_name("naresh");
-		bean.setLast_name("mehta");
-		bean.setLogin("naresh@gmail.com");
-		bean.setPassword("naresh123");
-		bean.setDob(sdf.parse("2004-11-20"));
-
 		St_UserModel model = new St_UserModel();
+
+		bean = model.findByPk(5);
+
+		bean.setFirst_name("Salman");
+
 		model.update(bean);
 		System.out.println("update executed");
 
