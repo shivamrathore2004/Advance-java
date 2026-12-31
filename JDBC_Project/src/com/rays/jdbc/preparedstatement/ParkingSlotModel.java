@@ -80,7 +80,7 @@ public class ParkingSlotModel {
 			System.out.println("data deleted at row " + i);
 			con.commit();
 
-		} catch (Exception e) {
+		}  catch (Exception e) {
 			System.out.println("error:" + e.getMessage());
 			con.rollback();
 		} finally {
@@ -118,7 +118,7 @@ public class ParkingSlotModel {
 		} finally {
 			con.close();
 		}
-		return bean;
+		 return bean;
 
 	}
 
